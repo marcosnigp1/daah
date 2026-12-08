@@ -34,7 +34,7 @@ title: "Assignment 3"
 
 # Introduction
 
-> [Placeholder: Introduce the image dataset, explain why it was chosen, and state the question or goal of this classification exercise.]
+> [Add why I chose these images and what I wanted to find out.]
 
 ---
 
@@ -44,7 +44,7 @@ title: "Assignment 3"
 
 ## 1. Selecting the data
 
-I obtained the images from [Placeholder: add the dataset name, creator, source link, and any relevant selection criteria.].
+I got the images from [add source/link].
 
 ## 2. Sorting and categorizing the images
 
@@ -67,7 +67,7 @@ The following screenshots show the image folders and the manual sorting process.
   <figcaption>Figure 3. The category folders used to organize the images for classification.</figcaption>
 </figure>
 
-> [Placeholder: Add a screenshot of the estimated processing time if you want to document the comparison with Distant Viewing Explorer.]
+> [Maybe add a screenshot of the time estimate.]
 
 ## 3. Classifying the images with Orange
 
@@ -99,7 +99,7 @@ In a discussion with my professor, I also noticed that some categories had relat
   <figcaption>Figure 7. Confusion matrix showing prediction percentages for each actual category.</figcaption>
 </figure>
 
-> [Placeholder: Add further analysis of the categories, including whether to revise the category definitions or remove the hand category.]
+> [Add a bit more about the categories. Should I keep "hand"?]
 
 ## 4. Checking Distant Viewing Explorer
 
@@ -128,7 +128,7 @@ Next, I used ChatGPT to extract the category frequencies from the saved HTML fil
 
 > Create me a table with the percentages of frequency of each category that appears. The idea is to grab that data from the remains of the classification that happened. I had to scrap this HTML file.
 
-> [Placeholder: Add the extracted category frequencies or percentages and explain how you checked the values against the saved page.]
+> [Add the percentages from the HTML here.]
 
 ---
 
@@ -138,16 +138,16 @@ The Orange confusion matrix contains 200 images, of which 159 were classified in
 
 The hand category contains only eight images, and the arrow category contains thirteen, so those percentages are based on relatively small groups. The matrix also shows some overlap between people and indoor images: six images in each of those actual categories were predicted as the other. The example containing both a person and a sphere illustrates one possible reason that a single-label system can be difficult to apply consistently.
 
-> [Placeholder: Compare these results with the categories and percentages extracted from Distant Viewing Explorer. Discuss any differences and what they might mean.]
+> [Compare this with the Orange results.]
 
 ---
 
 # Conclusion
 
-> [Placeholder: Summarize what the two classification approaches showed, what you learned, and what you would change or investigate next.]
+The Orange results were different for each category. Some images could fit more than one group, and the smaller groups were harder to classify. I still need to compare these results with the percentages from Distant Viewing Explorer.
 
 ---
 
 # References
 
-> [Placeholder: Add citations for the image dataset, Orange Data Mining, Distant Viewing Explorer, and Google Inception V3 as appropriate.]
+> [Add sources here.]
