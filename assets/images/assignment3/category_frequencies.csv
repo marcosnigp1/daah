@@ -1,0 +1,19 @@
+category,detection_count,percent_of_140_detections,images_with_category,percent_of_200_images
+person,76,54.29,61,30.50
+tie,24,17.14,23,11.50
+handbag,8,5.71,7,3.50
+chair,7,5.00,7,3.50
+laptop,4,2.86,4,2.00
+airplane,3,2.14,3,1.50
+cell phone,3,2.14,3,1.50
+keyboard,2,1.43,2,1.00
+kite,2,1.43,2,1.00
+umbrella,2,1.43,2,1.00
+vase,2,1.43,2,1.00
+backpack,1,0.71,1,0.50
+dining table,1,0.71,1,0.50
+mouse,1,0.71,1,0.50
+skateboard,1,0.71,1,0.50
+suitcase,1,0.71,1,0.50
+surfboard,1,0.71,1,0.50
+train,1,0.71,1,0.50
