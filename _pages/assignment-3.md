@@ -34,21 +34,49 @@ title: "Assignment 3"
 
 # Introduction
 
+After seeing Orange Data Mining and Distant Viewing Explorer demonstrated in class, I became curious about how these tools can be used to analyze images and how their different models interpret them.
+
+The assignment required a corpus of at least 150 images, so I first needed to select a dataset to analyze. What exactly I wanted to analyze? Mostly how these machine interpret the data presented in these images, and what sense can I make of it.
+
+Of the tools available, I focused on Orange Data Mining and Distant Viewing Explorer. I also used large language models, including ChatGPT and Copilot, to help extract data during the assignment.
+
 > [Add why I chose these images and what I wanted to find out.]
+>
+> [Use the chapter on labelling from the Distant Viewing book. The link is in the schedule and on the drive.]
+>
+> [Look for visual articles about the aesthetics of the corporate world in the 2000s.]
+>
+> [Consider putting the images Orange classified incorrectly into Distant Viewing Explorer.]
+>
+> [Explain why the results were difficult to view in Distant Viewing Explorer. Clarify how I used AI and what I did myself.]
+>
+> [Connect the ideas and explain the reasoning behind my decisions. Use the book and relevant online articles to support this exploratory exercise.]
 
 ---
 
 # Process
 
+The analysis is divided into several steps: selecting the data, sorting and categorizing the images, classifying them with Orange, and examining them with Distant Viewing Explorer.
+
+> [Add more explanation here if needed.]
+
 ---
 
 ## 1. Selecting the data
 
-I got the images from [add source/link].
+I was interested in retro desktop wallpapers, particularly those from the 2000s, when I was a child. While searching public archives, I came across the [Frutiger Aero Archive](https://frutigeraeroarchive.org/), which collects software and media associated with the Frutiger Aero aesthetic. Its homepage describes the aesthetic as follows:
+
+> For those not familiar with it, Frutiger Aero is an aesthetic widely used in technology and graphic design in the mid 2000s up to its demise in around 2013. The term was coined retrospectively in 2017 by Sofi Xian of the Consumer Aesthetics Research Institute.
+
+The archive has a section dedicated to wallpapers from this period. Many contain abstract imagery, which I thought might make the tools' results harder to interpret. I therefore looked for images with more recognizable people and objects and chose _Material Dictionary 149: Business Today_ (2004). I expected these elements to be easier for a computer to identify.
+
+Downloading the images directly from the archive with a browser extension would have captured low-quality thumbnails rather than the original files. I instead followed the collection's [Internet Archive link](https://archive.org/details/MaterialDictionary149BusinessToday), downloaded the ISO file, mounted it on my computer, and extracted the JPG images into a folder. The collection contains 200 images.
+
+With the images collected, I began organizing them for analysis.
 
 ## 2. Sorting and categorizing the images
 
-I organized the images into seven categories: arrow, hand, indoor, office equipment, outside, people, and sphere. The collection contains 200 images. I started by sorting the images manually because using the Object Detection feature in Distant Viewing Explorer was estimated to take about 8,000 seconds.
+I organized the images into seven clear categories that I could perceive as common: arrow, hand, indoor, office equipment, outside, people, and sphere.
 
 The following screenshots show the image folders and the manual sorting process.
 
@@ -67,11 +95,11 @@ The following screenshots show the image folders and the manual sorting process.
   <figcaption>Figure 3. The category folders used to organize the images for classification.</figcaption>
 </figure>
 
-> [Maybe add a screenshot of the time estimate.]
+I started doing this while I also added the same 200 images to Distant Viewer Explorer. This same process took a lot of time over there (around 8,000 seconds) and initially the plan was to create the folders according to how Distant Viewer Explorer tagged them, but later on I noticed this would not be needed. Mainly due to the reason as that the labelling done by Distant Viewer Explorer was not very optimal, and limited to my needs. These labelled images that resulted from this analysis would have a different usage in section 3 of this analysis.
 
 ## 3. Classifying the images with Orange
 
-After sorting the images, I used Orange Data Mining to process them with Google Inception V3. The image folder was selected in Orange before running the classification workflow.
+After sorting the images manually, I used Orange Data Mining to process them with Google Inception V3. The image folder was selected in Orange before running the classification workflow.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/orange-image-selection.png' | relative_url }}" alt="Orange image selection window showing 200 images in seven categories">
