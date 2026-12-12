@@ -36,7 +36,7 @@ title: "Assignment 3"
 
 After seeing Orange Data Mining and Distant Viewing Explorer demonstrated in class, I became curious about how these tools can be used to analyze images and how their different models interpret them.
 
-The assignment required a corpus of at least 150 images, so I first needed to select a dataset to analyze. What exactly I wanted to analyze? Mostly how these machine interpret the data presented in these images, and what sense can I make of it.
+For the assignment, I needed to select at least 150 images. I wanted to see how these tools would interpret them and what I could make of the results.
 
 Of the tools available, I focused on Orange Data Mining and Distant Viewing Explorer. I also used large language models, including ChatGPT and Copilot, to help extract data during the assignment.
 
@@ -197,9 +197,11 @@ Next, I used ChatGPT to extract the category frequencies from the saved HTML fil
 
 # Analysis of results
 
-The Orange confusion matrix contains 200 images, of which 159 were classified into their assigned category, for an overall accuracy of 79.5%. The row percentages show the strongest results for sphere (95%), office equipment (91.4%), and outside (86.4%). The results were lower for people (78.3%), arrow (61.5%), indoor (55%), and hand (50%).
+The first Orange confusion matrix contains 200 images, of which 159 were classified into their assigned category, for an overall accuracy of 79.5%. The row percentages show the strongest results for sphere (95%), office equipment (91.4%), and outside (86.4%). The results were lower for people (78.3%), arrow (61.5%), indoor (55%), and hand (50%).
 
 The hand category contains only eight images, and the arrow category contains thirteen, so those percentages are based on relatively small groups. The matrix also shows some overlap between people and indoor images: six images in each of those actual categories were predicted as the other. The example containing both a person and a sphere illustrates one possible reason that a single-label system can be difficult to apply consistently.
+
+After changing the categories, the overall accuracy went up slightly to 81.5%. However, since I changed the categories, I cannot directly say that the second result was better. There was still some overlap, especially between outdoor and symbology. This made me think again about how my choice of labels affects the results.
 
 > [Compare this with the Orange results.]
 
