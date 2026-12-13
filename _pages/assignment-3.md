@@ -40,19 +40,11 @@ For the assignment, I needed to select at least 150 images. The main reason to t
 
 Of the tools available, I focused on Orange Data Mining and Distant Viewing Explorer. I also used large language models, including ChatGPT and Copilot, to help extract data during the assignment.
 
-> [Consider putting the images Orange classified incorrectly into Distant Viewing Explorer.]
->
-> [Explain why the results were difficult to view in Distant Viewing Explorer. Clarify how I used AI and what I did myself.]
->
-> [Connect the ideas and explain the reasoning behind my decisions. Use the book and relevant online articles to support this exploratory exercise.]
-
 ---
 
 # Process
 
 The analysis is divided into several steps: selecting the data, sorting and categorizing the images, classifying them with Orange, and examining them with Distant Viewing Explorer.
-
----
 
 ## 1. Selecting the data
 
@@ -185,7 +177,7 @@ Since `wget` did not work, I used the [SingleFile browser extension](https://add
   <figcaption>Figure 13. The SingleFile extension page and terminal output from the download attempt.</figcaption>
 </figure>
 
-The gallery below preserves each image's filename and object-detection labels. Filter by image ID or select an image to enlarge it.
+The gallery below was generated with the help of Copilot. It used the results of the downloaded .html which preserves each image's filename and object-detection labels. You can filter by image ID or select an image to enlarge it.
 
 <figure>
   <iframe src="{{ '/assets/images/assignment3/DistantViewingExplorer_optimized.html' | relative_url }}" title="Filterable gallery of images and object-detection labels" style="width: 100%; height: 850px; border: 0;" loading="lazy"></iframe>
@@ -229,13 +221,21 @@ I think this makes sense because I used the Explorer's Object Detection feature,
 
 # Analysis of results
 
-abc
+In the first Orange analysis, 159 out of 200 images were classified into the categories I had chosen. This gave an accuracy of 79.5%. Some categories had better results than others. The hand category had only eight images, so each incorrect prediction had a bigger effect on its percentage.
+
+After I changed the categories, the accuracy increased to 81.5%. I cannot say the second result was better because the categories were different. Some images could also fit into more than one category, which made them harder to sort.
+
+In Distant Viewing Explorer, person was the most common label, appearing in 61 images. Tie appeared in 23 images. I think this fits the business theme of the collection, but these labels do not tell me whether an image belongs to the Frutiger Aero aesthetic. To study that question with a classifier, I would need a different approach, perhaps using images labelled by aesthetic.
+
+Still, I would need to check the images to see if the labels are correct. The saved results also showed no labels for 131 images.
+
+Arnold and Tilton explain that distant viewing can help reveal patterns across a collection of images ("Distant Viewing"), and I think that was true here. Both tools helped me notice patterns, but their results depended on the categories and labels they used. Changing my labels in Orange gave me different results, while Distant Viewing Explorer focused on individual objects. Looking at the results this way was quicker than examining every image, but I could also miss important details and context. Therefore, looking more closely at some images could help me understand what the tools missed.
 
 ---
 
 # Conclusion
 
-abc
+Overall, both tools helped me explore the collection in different ways. They saved time, but their labels did not capture the full context or aesthetic of the images. I think it is important to explain how the images were analyzed and remember that looking more closely could reveal things the tools missed.
 
 ---
 
