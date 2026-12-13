@@ -6,7 +6,19 @@ author_profile: false
 
 <br>
 
-This was before a combined output from ChatGPT, Gemini and Claude. But now, it is heavily edited by me.
+<!--
+Guiding questions for step 3:
+
+    What are the platforms you might use now? for what?
+    How have you realized some of these platforms affordance and limitations?
+    What were you good at in digital environments? What are the most significant new points you learned?
+    What can you still use some improvement in?
+    What are you learning about new domains of thinking about data?
+    How do you feel with working and learning with AI?
+    Is AI getting better at writing? or not?
+-->
+
+This was before a combined output from ChatGPT, Gemini and Claude. But now, it is heavily edited by me. Now it is edited again to include what I have learned in the course!
 
 As a 22-year-old university student majoring in Interactive Media, I have realized that digital literacy is something I use almost every day, even when I do not consciously think about it. A large part of my education involves working with digital tools, creating media, researching information, and communicating with other people. However, this course has made me realize that digital literacy is not only about knowing how to use software. It is also about understanding how digital information is created, organized, interpreted, and shared across time and history.
 
