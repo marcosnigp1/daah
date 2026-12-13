@@ -194,30 +194,55 @@ The gallery below preserves each image's filename and object-detection labels. F
 
 Next, I used ChatGPT to extract the category frequencies from the saved HTML file. The prompt I used was:
 
-> Create me a table with the percentages of frequency of each category that appears. The idea is to grab that data from the remains of the classification that happened. I had to scrap this HTML file.
+> Create me a table with the percentages of frequency of each category that appears. The idea is to grab that data from the remains of the classification that happened. I had to scrap this HTML file. The filename is DistantViewingExplorer_optimized.html.
+
+I asked ChatGPT Codex to check the labels in the saved gallery and counted 140 detections across the 200 images. The table shows both the percentage of all detections and the percentage of images with at least one detection of each category. An image can have several detections, including multiple detections of the same category, so the two percentages measure different things.
+
+| Detected category | Detections | % of 140 detections | Images with category | % of 200 images |
+| ----------------- | ---------: | ------------------: | -------------------: | --------------: |
+| Person            |         76 |              54.29% |                   61 |           30.5% |
+| Tie               |         24 |              17.14% |                   23 |           11.5% |
+| Handbag           |          8 |               5.71% |                    7 |            3.5% |
+| Chair             |          7 |               5.00% |                    7 |            3.5% |
+| Laptop            |          4 |               2.86% |                    4 |            2.0% |
+| Airplane          |          3 |               2.14% |                    3 |            1.5% |
+| Cell phone        |          3 |               2.14% |                    3 |            1.5% |
+| Keyboard          |          2 |               1.43% |                    2 |            1.0% |
+| Kite              |          2 |               1.43% |                    2 |            1.0% |
+| Umbrella          |          2 |               1.43% |                    2 |            1.0% |
+| Vase              |          2 |               1.43% |                    2 |            1.0% |
+| Backpack          |          1 |               0.71% |                    1 |            0.5% |
+| Dining table      |          1 |               0.71% |                    1 |            0.5% |
+| Mouse             |          1 |               0.71% |                    1 |            0.5% |
+| Skateboard        |          1 |               0.71% |                    1 |            0.5% |
+| Suitcase          |          1 |               0.71% |                    1 |            0.5% |
+| Surfboard         |          1 |               0.71% |                    1 |            0.5% |
+| Train             |          1 |               0.71% |                    1 |            0.5% |
+
+The percentages of images can overlap because one image can have different labels. The saved gallery shows no detected labels for 131 images. I am not sure why... The detection process may not have finished, or the tool may not have found objects it could label.
+
+What I found interesting is that none of the labels in the saved results describe natural elements or identify a setting as indoors or outdoors. I had expected to see more of these elements because, as Yang explains in the interview with Asadal's CEO, Frutiger Aero often combines nature and digital imagery to make technology feel more approachable (Yang and Xian). The detected labels alone do not tell me whether that combination is present, or what effect it has in an image. However, doing a quick look (similar to distant viewing or reading) makes me have the mental image that this could be just be a corporate setting given the amount of corporate related things.
+
+I think this makes sense because I used the Explorer's Object Detection feature, which looks for objects in predefined categories rather than describing the setting or the relationship between elements. Arnold and Tilton explain that distant viewing involves extracting features from images so that patterns can be studied across a collection ("Distant Viewing"). Therefore, this helped me realize that it is important to remember which features the tool is set up to detect, since I have to based my assumptions under the possible limitations of such tool. In Orange, I could instead test categories I had chosen myself, including indoor and outdoor, and get fitting results.
 
 ---
 
 # Analysis of results
 
-The first Orange confusion matrix contains 200 images, of which 159 were classified into their assigned category, for an overall accuracy of 79.5%. The row percentages show the strongest results for sphere (95%), office equipment (91.4%), and outside (86.4%). The results were lower for people (78.3%), arrow (61.5%), indoor (55%), and hand (50%).
-
-The hand category contains only eight images, and the arrow category contains thirteen, so those percentages are based on relatively small groups. The matrix also shows some overlap between people and indoor images: six images in each of those actual categories were predicted as the other. The example containing both a person and a sphere illustrates one possible reason that a single-label system can be difficult to apply consistently.
-
-After changing the categories, the overall accuracy went up slightly to 81.5%. However, since I changed the categories, I cannot directly say that the second result was better. There was still some overlap, especially between outdoor and symbology. This made me think again about how my choice of labels affects the results.
-
-> [Compare this with the Orange results.]
+abc
 
 ---
 
 # Conclusion
 
-The Orange results were different for each category. Some images could fit more than one group, and the smaller groups were harder to classify. I still need to compare these results with the percentages from Distant Viewing Explorer.
+abc
 
 ---
 
 # References
 
 Arnold, Taylor, and Lauren Tilton. _Distant Viewing: Computational Exploration of Digital Images_. MIT Press, 2023. [https://direct.mit.edu/books/oa-monograph/5727/Distant-ViewingComputational-Exploration-of](https://direct.mit.edu/books/oa-monograph/5727/Distant-ViewingComputational-Exploration-of).
+
+Arnold, Taylor, and Lauren Tilton. "Distant Viewing: Analyzing Large Visual Corpora." _Digital Scholarship in the Humanities_, vol. 34, suppl. 1, 2019, pp. i3–i16. [https://doi.org/10.1093/llc/fqz013](https://doi.org/10.1093/llc/fqz013).
 
 Yang, Yunseon, and Sofi Xian. “Frutiger Aero and the Story of Asadal.” _Sofi Xian_, 11 June 2026, [https://sofixian.substack.com/p/frutiger-aero-and-the-story-of-asadal](https://sofixian.substack.com/p/frutiger-aero-and-the-story-of-asadal).
