@@ -109,7 +109,7 @@ At the selected clustering height, this view has a large group and several small
   <figcaption>Figure 6. Images from SqueezeNet cluster C2.</figcaption>
 </figure>
 
-This group is harder for me to explain. The keyboards and cubes have repeated geometric shapes, and the display board also contains repeated rows. The image of people behind spheres is less obviously related. These patterns might help explain the grouping, but I cannot tell from the cluster alone which features SqueezeNet used.
+This group is harder for me to explain. The keyboards and cubes have repeated geometric shapes, and the display board also contains repeated rows. The image of people behind spheres is less obviously related. These patterns might help explain the grouping, but I cannot tell from the cluster alone which features SqueezeNet used.,
 
 The large cluster C4 contains a wider variety of images:
 
