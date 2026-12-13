@@ -23,9 +23,10 @@ title: "Assignment 3"
 - [Introduction](#introduction)
 - [Process](#process)
   - [1. Selecting the data](#1-selecting-the-data)
-  - [2. Sorting and categorizing the images](#2-sorting-and-categorizing-the-images)
-  - [3. Classifying the images with Orange](#3-classifying-the-images-with-orange)
-  - [4. Checking Distant Viewing Explorer](#4-checking-distant-viewing-explorer)
+  - [2. Hierarchical clustering and image plots](#2-hierarchical-clustering-and-image-plots)
+  - [3. Manually grouping the images](#3-manually-grouping-the-images)
+  - [4. Classifying the images with Orange](#4-classifying-the-images-with-orange)
+  - [Extra: Checking Distant Viewing Explorer](#extra-checking-distant-viewing-explorer)
 - [Analysis of results](#analysis-of-results)
 - [Conclusion](#conclusion)
 - [References](#references)
@@ -36,7 +37,7 @@ title: "Assignment 3"
 
 After seeing Orange Data Mining and Distant Viewing Explorer demonstrated in class, I became curious about how these tools can be used to analyze images and how their different models interpret them.
 
-For the assignment, I needed to select at least 150 images. The main reason to this, at least for the assignment, is that I wanted to see how these tools would interpret the images and what I could make of the results.
+For the assignment, I needed to select at least 150 images. I wanted to see how these tools would interpret a collection and what I could learn from the results.
 
 Of the tools available, I focused on Orange Data Mining and Distant Viewing Explorer. I also used large language models, including ChatGPT and Copilot, to help extract data during the assignment.
 
@@ -44,7 +45,7 @@ Of the tools available, I focused on Orange Data Mining and Distant Viewing Expl
 
 # Process
 
-The analysis is divided into several steps: selecting the data, sorting and categorizing the images, classifying them with Orange, and examining them with Distant Viewing Explorer.
+The analysis is divided into several steps: selecting the images, exploring clusters in Orange, manually grouping and classifying the images, and examining them with Distant Viewing Explorer.
 
 ## 1. Selecting the data
 
@@ -54,9 +55,9 @@ I was interested in retro desktop wallpapers, particularly those from the 2000s,
 
 The archive has a section dedicated to wallpapers from this period. Many contain abstract imagery, which I thought might make the tools' results harder to interpret. I therefore looked for images with more recognizable people and objects and chose _Material Dictionary 149: Business Today_ (2004). I expected these elements to be easier for a computer to identify.
 
-While looking into this aesthetic, I found an interview about Asadal, a company that made stock images and even made this one. In it, Yunseon Yang explains that combining nature with digital elements could make technology feel more approachable (Yang and Xian). Some elements such as the globes and the images where there is someone holding a phone outside could in theory also try to convey this idea. Although I cannot say that all of them belong seem to belong to the same aesthetic.
+While looking into this aesthetic, I found an interview about Asadal, a company that produced stock images, including the example below. In it, Yunseon Yang explains that combining nature with digital elements could make technology feel more approachable (Yang and Xian). Some images in my collection, such as those showing globes or people using phones outdoors, might also convey this idea. However, I cannot say that every image belongs to the same aesthetic.
 
-The most notorious examples of a frutiger aero image that people on the internet associate with is the following below:
+The image below is an example of the kind of imagery associated with Frutiger Aero:
 
 <figure>
   <img src="{{ '/assets/images/assignment3/asadal_stock_18.jpg' | relative_url }}" alt="A stock image from Asadal Design Wallpapers Vol. 1">
@@ -67,59 +68,125 @@ As for the process, downloading the images directly from the archive with a brow
 
 With the images collected, I began organizing them for analysis.
 
-## 2. Sorting and categorizing the images
+## 2. Hierarchical clustering and image plots
 
-I manually organized the images into seven categories for teh first test, based on recurring subjects and settings I noticed: arrow, hand, indoor, office equipment, outside, people, and sphere. I placed each image in one folder, although some images could fit more than one category.
+I first explored the images without assigning them categories. I used Google Inception V3 to create image embeddings and then examined the groups suggested by hierarchical clustering in Orange.
 
-At the same time, I submitted the 200 images to Distant Viewing Explorer. I initially planned to create the folders based on the labels it produced, but the process was estimated to take around 8,000 seconds, and I found that its labels did not fully meet my needs: They were too basic and concrete instead of being open. I therefore continued sorting the images myself and used the Explorer's results separately, as discussed in section 4.
+<figure>
+  <img src="{{ '/assets/images/assignment3/hierichalClustering1.png' | relative_url }}" alt="Hierarchical clustering of the image collection using Inception V3 embeddings">
+  <figcaption>Figure 2. Hierarchical clustering using Inception V3 embeddings.</figcaption>
+</figure>
+
+I selected cluster C4 to see what its images had in common.
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/hierichalClusteringC4.png' | relative_url }}" alt="Images from the selected Inception V3 cluster, mostly showing laptops">
+  <figcaption>Figure 3. Images from Inception V3 cluster C4, displayed in Orange's Image Viewer.</figcaption>
+</figure>
+
+Most of the images show laptops, including some with people using or holding them. I would also group these images around computers, although I might place some of them in a people category instead.
+
+The nearby cluster C5 contains many close-up images of keyboards:
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/hierichalClusteringC5.png' | relative_url }}" alt="Images from the selected Inception V3 cluster, mostly showing keyboards">
+  <figcaption>Figure 4. Images from Inception V3 cluster C5, displayed in Orange's Image Viewer.</figcaption>
+</figure>
+
+The two groups make sense to me because keyboards and laptops are related, although the images also differ in their composition. C4 often shows a whole laptop, while C5 focuses more closely on keys.
+
+I repeated the clustering with SqueezeNet embeddings from the same images:
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/HierichalClustering2.png' | relative_url }}" alt="Hierarchical clustering of the image collection using SqueezeNet embeddings">
+  <figcaption>Figure 5. Hierarchical clustering using SqueezeNet embeddings.</figcaption>
+</figure>
+
+At the selected clustering height, this view has a large group and several smaller ones. The clustering heights differ between the two screenshots, so the number and size of the groups also depend on that choice. I looked first at C2:
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/hierichalClustering2C2.png' | relative_url }}" alt="A SqueezeNet cluster containing cubes, people with spheres, keyboards, and a display board">
+  <figcaption>Figure 6. Images from SqueezeNet cluster C2.</figcaption>
+</figure>
+
+This group is harder for me to explain. The keyboards and cubes have repeated geometric shapes, and the display board also contains repeated rows. The image of people behind spheres is less obviously related. These patterns might help explain the grouping, but I cannot tell from the cluster alone which features SqueezeNet used.
+
+The large cluster C4 contains a wider variety of images:
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/hierichalClustering2BigCluster.png' | relative_url }}" alt="A large SqueezeNet cluster containing people, buildings, computers, and symbols">
+  <figcaption>Figure 7. Part of the large SqueezeNet cluster C4.</figcaption>
+</figure>
+
+I find it difficult to give this group one subject. Many images have a central object or person, and several use blue or pale backgrounds, but these are only possible similarities. I would divide the cluster into smaller groups to examine it further.
+
+I also compared the image plots made from the two sets of embeddings. Move the slider to reveal the two arrangements.
+
+<figure>
+  <div style="position: relative; line-height: 0;">
+    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_SqueezeNet.png' | relative_url }}" alt="Image plot of the unclassified collection using SqueezeNet embeddings" style="width: 100%;">
+    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_GoogleInception.png' | relative_url }}" alt="Image plot of the unclassified collection using Inception V3 embeddings" style="position: absolute; top: 0; left: 0; width: 100%; clip-path: inset(0 50% 0 0);">
+  </div>
+  <label for="unclassified-comparison">Inception V3 on the left; SqueezeNet on the right</label>
+  <input id="unclassified-comparison" type="range" min="0" max="100" value="50" style="width: 100%;" oninput="this.previousElementSibling.previousElementSibling.lastElementChild.style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)'">
+  <figcaption>Figure 8. Comparison of Orange image plots using Inception V3 and SqueezeNet embeddings.</figcaption>
+</figure>
+
+In the Inception V3 plot, people and handshakes appear more often near the top, computers toward the lower left, and buildings toward the lower right. In the SqueezeNet plot, buildings and interiors appear more often on the left, computers toward the upper right, and people and globes toward the lower right. These are broad patterns with plenty of overlap. The different arrangements show that the models represent the collection differently, although the plots do not reveal exactly which features determine each position.
+
+## 3. Manually grouping the images
+
+After finishing the clustering exercise, I manually organized the images into seven categories for the first test, based on recurring subjects and settings I noticed: arrow, hand, indoor, office equipment, outside, people, and sphere. I placed each image in one folder, although some images could fit more than one category.
+
+At the same time, I submitted the 200 images to Distant Viewing Explorer. I initially planned to create the folders based on the labels it produced, but the process was estimated to take around 8,000 seconds, and I found that its labels did not fully meet my needs: they described concrete objects rather than broader subjects or settings. I therefore continued sorting the images myself and used the Explorer's results separately, as discussed in the extra section below.
 
 The following screenshots show the image folders and the manual sorting process.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/manual-sorting-1.png' | relative_url }}" alt="Image files being sorted into people and sphere folders">
-  <figcaption>Figure 2. The initial manual sorting of images into category folders.</figcaption>
+  <figcaption>Figure 9. The initial manual sorting of images into category folders.</figcaption>
 </figure>
 
 <figure>
   <img src="{{ '/assets/images/assignment3/manual-sorting-2.png' | relative_url }}" alt="Image directory showing 200 images organized into seven categories">
-  <figcaption>Figure 3. The image collection organized into seven category folders.</figcaption>
+  <figcaption>Figure 10. The image collection organized into seven category folders.</figcaption>
 </figure>
 
 <figure>
   <img src="{{ '/assets/images/assignment3/manual-sorting-3.png' | relative_url }}" alt="Folders for the seven image categories">
-  <figcaption>Figure 4. The category folders used to organize the images for classification.</figcaption>
+  <figcaption>Figure 11. The category folders used to organize the images for classification.</figcaption>
 </figure>
 
-## 3. Classifying the images with Orange
+## 4. Classifying the images with Orange
 
-After sorting the images manually, I selected the image folder from the first data I organized into Orange Data Mining and used Google Inception V3 to process the images for classification.
+After sorting the images manually, I loaded the first set of folders into Orange Data Mining and used Google Inception V3 to process the images for classification.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/orange-image-selection.png' | relative_url }}" alt="Orange image selection window showing 200 images in seven categories">
-  <figcaption>Figure 5. Selecting the image collection in Orange Data Mining.</figcaption>
+  <figcaption>Figure 12. Selecting the image collection in Orange Data Mining.</figcaption>
 </figure>
 
 I then used the Test &amp; Score function to evaluate the classification. The confusion matrix below shows the actual categories in rows and the predicted categories in columns.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/orange-confusion-matrix-counts.png' | relative_url }}" alt="Confusion matrix showing classification counts for seven image categories">
-  <figcaption>Figure 6. Confusion matrix showing the number of images in each actual and predicted category.</figcaption>
+  <figcaption>Figure 13. Confusion matrix showing the number of images in each actual and predicted category.</figcaption>
 </figure>
 
 The classifier predicted the assigned category for most images, but the dataset is small and the categories contain different numbers of images. This imbalance makes the results harder to compare: a single incorrect prediction has a larger effect on the percentage for a small category, and the classifier has fewer examples from which to learn its features.
 
-The categories also overlap, since some images could plausibly belong to more than one. For example, the image below includes both a person and a sphere, but I could place it in only one category folder. This reminded me of Arnold and Tilton's point that annotations are a way of interpreting images (24). By choosing one category, I emphasized either the person or the sphere, even though both are present. Machine therefore could also do the same process of prioritizing a certain label that seems more plausible.
+The categories also overlap, since some images could plausibly belong to more than one. For example, the image below includes both a person and a sphere, but I could place it in only one category folder. This reminded me of Arnold and Tilton's point that annotations are a way of interpreting images (24). By choosing one category, I emphasized either the person or the sphere, even though both are present. The classifier also has to assign a single category, even when an image could fit more than one.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/ambiguous-person-and-sphere.jpg' | relative_url }}" alt="A person holding a globe, from image GD187.JPG">
-  <figcaption>Figure 7. An example image containing both a person and a sphere (GD187.JPG).</figcaption>
+  <figcaption>Figure 14. An example image containing both a person and a sphere (GD187.JPG).</figcaption>
 </figure>
 
 After discussing the results with my professor, I looked at the row percentages in the confusion matrix to compare the categories more easily, while keeping their different sizes in mind.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/orange-confusion-matrix-percentages.png' | relative_url }}" alt="Confusion matrix showing the percentage of predictions for each actual category">
-  <figcaption>Figure 8. Confusion matrix showing prediction percentages for each actual category.</figcaption>
+  <figcaption>Figure 15. Confusion matrix showing prediction percentages for each actual category.</figcaption>
 </figure>
 
 I assigned the original categories according to my own interpretation of each image's most prominent subject or setting. For example, I placed an image dominated by a sphere in the sphere folder and an outdoor scene in the outside folder. I generally prioritized people, so an image of a person outdoors would go in the people folder.
@@ -128,7 +195,7 @@ I wanted to experiment with a different grouping because some categories, partic
 
 <figure>
   <img src="{{ '/assets/images/assignment3/newsorting.png' | relative_url }}" alt="The images reorganized into five category folders">
-  <figcaption>Figure 9. The image collection reorganized into five categories.</figcaption>
+  <figcaption>Figure 16. The image collection reorganized into five categories.</figcaption>
 </figure>
 
 The new categories were:
@@ -143,45 +210,61 @@ I ran the reorganized collection through Orange again with these new categories.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/ImageGrid.png' | relative_url }}" alt="Image Grid showing the reorganized collection">
-  <figcaption>Figure 10. The reorganized images displayed in Orange's Image Grid.</figcaption>
+  <figcaption>Figure 17. The reorganized images displayed in Orange's Image Grid.</figcaption>
 </figure>
 
 The grid suggests some visual patterns. Bluish images appear more often toward the top, while lighter images appear toward the bottom. Images that clearly show people also tend to appear in the lower half, whereas the upper half includes more computers, peripherals, and abstract symbols.
 
-One possible explanation is that the embeddings capture visual features associated with both color and subject matter. Images with similar features may consequently appear near one another in the grid. However, this is only an interpretation as I do not know what kind of algorithm this is working on.
+One possible explanation is that the embeddings capture visual features associated with both color and subject matter. Images with similar features may consequently appear near one another in the grid. However, this is only an interpretation; the grid does not show exactly which features determine the arrangement.
 
 I also generated a confusion matrix for the second set of categories to see how well Orange predicted my new labels.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/confusionmatrixpt2.png' | relative_url }}" alt="Confusion matrix for the five revised image categories">
-  <figcaption>Figure 11. Confusion matrix for the revised categories.</figcaption>
+  <figcaption>Figure 18. Confusion matrix for the revised categories.</figcaption>
 </figure>
 
 The overall result was similar to the first run: 163 of 200 images, or 81.5%, were assigned to my chosen categories. The classifier correctly identified 33 of the 34 computer images, predicting symbology for the remaining one. However, the more interesting overlap was between outdoor and symbology: nine outdoor images were predicted as symbology, while eight symbology images were predicted as outdoor. These images may share visual features, or my categories may overlap.
 
-I believe that examining the individual images would help explain the predictions. But making a close viewing of each image would take some significant time (sadly).
+To explore how a different image model might affect the results, I repeated the analysis of the five categories using SqueezeNet. I also tried VGG16 and VGG19, but they did not work in my tests, for reasons I could not determine. The following grid shows the images arranged using the SqueezeNet embeddings.
 
-## 4. Checking Distant Viewing Explorer
+<figure>
+  <img src="{{ '/assets/images/assignment3/ImageGrid_SqueezeNet.png' | relative_url }}" alt="Image Grid showing the collection arranged using SqueezeNet embeddings">
+  <figcaption>Figure 19. The reorganized images displayed using SqueezeNet embeddings.</figcaption>
+</figure>
+
+The arrangement differs from the earlier grid. Images showing people often appear near the top, while many globes appear on the left. Images of buildings and interior spaces appear more often toward the bottom and right. The change suggests that the two models represent the images differently, although the grid alone does not explain which features account for their positions.
+
+I also examined the confusion matrix for the SqueezeNet run. As before, the rows show my assigned categories and the columns show the classifier's predictions.
+
+<figure>
+  <img src="{{ '/assets/images/assignment3/ConfusionMatrix3.png' | relative_url }}" alt="Confusion matrix for the five image categories using SqueezeNet embeddings">
+  <figcaption>Figure 20. Confusion matrix for the revised categories using SqueezeNet embeddings.</figcaption>
+</figure>
+
+The classifier matched my labels for 159 of the 200 images, or 79.5%, compared with 81.5% in the earlier run. SqueezeNet did better with outdoor images but worse with computer images. Looking more closely at the images could help me understand why the results were different.
+
+## Extra: Checking Distant Viewing Explorer
 
 As mentioned before, I also submitted the images to Distant Viewing Explorer's Object Detection feature, which uses a model trained with the [Microsoft COCO](https://cocodataset.org/) dataset to identify objects. The process took some time. I first tried using `wget` to retrieve the results, but it did not download the image data as I expected.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/distant-viewing-object-detection.png' | relative_url }}" alt="Distant Viewing Explorer Object Detection page alongside a wget command">
-  <figcaption>Figure 12. The Object Detection page in Distant Viewing Explorer and an initial download command.</figcaption>
+  <figcaption>Figure 21. The Object Detection page in Distant Viewing Explorer and an initial download command.</figcaption>
 </figure>
 
 Since `wget` did not work, I used the [SingleFile browser extension](https://addons.mozilla.org/en-US/firefox/addon/single-file/) by Gildas to save the webpage as one HTML file. This gave me a more convenient copy of the page and its results to work with.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/singlefile-and-download-attempt.png' | relative_url }}" alt="SingleFile browser extension page shown beside terminal download output">
-  <figcaption>Figure 13. The SingleFile extension page and terminal output from the download attempt.</figcaption>
+  <figcaption>Figure 22. The SingleFile extension page and terminal output from the download attempt.</figcaption>
 </figure>
 
-The gallery below was generated with the help of Copilot. It used the results of the downloaded .html which preserves each image's filename and object-detection labels. You can filter by image ID or select an image to enlarge it.
+The gallery below was generated with the help of Copilot, using the downloaded HTML file. It preserves each image's filename and object-detection labels. You can filter by image ID or select an image to enlarge it.
 
 <figure>
   <iframe src="{{ '/assets/images/assignment3/DistantViewingExplorer_optimized.html' | relative_url }}" title="Filterable gallery of images and object-detection labels" style="width: 100%; height: 850px; border: 0;" loading="lazy"></iframe>
-  <figcaption>Figure 14. Filterable gallery of the images and their object-detection labels.</figcaption>
+  <figcaption>Figure 23. Filterable gallery of the images and their object-detection labels.</figcaption>
 </figure>
 
 Next, I used ChatGPT to extract the category frequencies from the saved HTML file. The prompt I used was:
@@ -211,19 +294,23 @@ I asked ChatGPT Codex to check the labels in the saved gallery and counted 140 d
 | Surfboard         |          1 |               0.71% |                    1 |            0.5% |
 | Train             |          1 |               0.71% |                    1 |            0.5% |
 
-The percentages of images can overlap because one image can have different labels. The saved gallery shows no detected labels for 131 images. I am not sure why... The detection process may not have finished, or the tool may not have found objects it could label.
+The percentages of images can overlap because one image can have different labels. The saved gallery shows no detected labels for 131 images. I am not sure why: the detection process may not have finished, or the tool may not have found objects it could label.
 
-What I found interesting is that none of the labels in the saved results describe natural elements or identify a setting as indoors or outdoors. I had expected to see more of these elements because, as Yang explains in the interview with Asadal's CEO, Frutiger Aero often combines nature and digital imagery to make technology feel more approachable (Yang and Xian). The detected labels alone do not tell me whether that combination is present, or what effect it has in an image. However, doing a quick look (similar to distant viewing or reading) makes me have the mental image that this could be just be a corporate setting given the amount of corporate related things.
+What I found interesting is that none of the labels in the saved results describe natural elements or identify a setting as indoors or outdoors. I had expected to see more of these elements because, as Yang explains in the interview, Frutiger Aero often combines nature and digital imagery to make technology feel more approachable (Yang and Xian). The detected labels alone do not tell me whether that combination is present, or what effect it has in an image. At a quick glance, the frequent person and tie labels suggest a corporate setting, but they do not describe the images in full.
 
-I think this makes sense because I used the Explorer's Object Detection feature, which looks for objects in predefined categories rather than describing the setting or the relationship between elements. Arnold and Tilton explain that distant viewing involves extracting features from images so that patterns can be studied across a collection ("Distant Viewing"). Therefore, this helped me realize that it is important to remember which features the tool is set up to detect, since I have to based my assumptions under the possible limitations of such tool. In Orange, I could instead test categories I had chosen myself, including indoor and outdoor, and get fitting results.
+I think this makes sense because I used the Explorer's Object Detection feature, which looks for objects in predefined categories rather than describing the setting or the relationship between elements. Arnold and Tilton explain that distant viewing involves extracting features from images so that patterns can be studied across a collection ("Distant Viewing"). This helped me realize that I need to consider which features a tool is set up to detect before interpreting its results. In Orange, I could instead test categories I had chosen myself, including indoor and outdoor.
 
 ---
 
 # Analysis of results
 
+The clustering exercise showed that the models could group some images in ways that made sense to me, such as laptops and keyboards. Other groups were harder to interpret, which made me aware that visual similarities can depend on the model as well as on my own expectations.
+
 In the first Orange analysis, 159 out of 200 images were classified into the categories I had chosen. This gave an accuracy of 79.5%. Some categories had better results than others. The hand category had only eight images, so each incorrect prediction had a bigger effect on its percentage.
 
 After I changed the categories, the accuracy increased to 81.5%. I cannot say the second result was better because the categories were different. Some images could also fit into more than one category, which made them harder to sort.
+
+Using SqueezeNet with the revised categories produced an accuracy of 79.5%. Although the overall result was close to the earlier run with those categories, the category-level differences and the changed image grid suggest that the choice of image model also affected the results.
 
 In Distant Viewing Explorer, person was the most common label, appearing in 61 images. Tie appeared in 23 images. I think this fits the business theme of the collection, but these labels do not tell me whether an image belongs to the Frutiger Aero aesthetic. To study that question with a classifier, I would need a different approach, perhaps using images labelled by aesthetic.
 
@@ -235,7 +322,7 @@ Arnold and Tilton explain that distant viewing can help reveal patterns across a
 
 # Conclusion
 
-Overall, both tools helped me explore the collection in different ways. They saved time, but their labels did not capture the full context or aesthetic of the images. I think it is important to explain how the images were analyzed and remember that looking more closely could reveal things the tools missed.
+Overall, both tools helped me explore the collection in different ways. The clusters and classifications changed with the model and the categories I used, while object detection focused on particular objects. These approaches saved time, but they did not capture the full context or aesthetic of the images. I think it is important to explain how the images were analyzed and remember that looking more closely could reveal things the tools missed.
 
 ---
 
