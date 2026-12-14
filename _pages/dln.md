@@ -6,19 +6,7 @@ author_profile: false
 
 <br>
 
-<!--
-Guiding questions for step 3:
-
-    What are the platforms you might use now? for what?
-    How have you realized some of these platforms affordance and limitations?
-    What were you good at in digital environments? What are the most significant new points you learned?
-    What can you still use some improvement in?
-    What are you learning about new domains of thinking about data?
-    How do you feel with working and learning with AI?
-    Is AI getting better at writing? or not?
--->
-
-This was before a combined output from ChatGPT, Gemini and Claude. But now, it is heavily edited by me. Now it is edited again to include what I have learned in the course!
+> This was before a combined output from ChatGPT, Gemini and Claude. But now, it is heavily edited by me. Now it is edited again to include what I have learned in the course!
 
 As a 22-year-old university student majoring in Interactive Media, I have realized that digital literacy is something I use almost every day, even when I do not consciously think about it. A large part of my education involves working with digital tools, creating media, researching information, and communicating with other people. However, this course has made me realize that digital literacy is not only about knowing how to use software. It is also about understanding how digital information is created, organized, interpreted, and shared across time and history.
 
@@ -28,10 +16,18 @@ Research is another area where digital literacy is important. Generally for this
 
 One thing I find particularly interesting about our class is how interactive the lessons are. What I mean by this is that, we are not only just watching the screen, we are also engaging deeply in the contents that are being taught. For example, while the professor is explaining a core concept, we at the same time, are engaging with it by interacting with the displayed websites, or coding! (my favorite thing). Therefore, making us engage with the concepts not only theoritically, but also practically (something I wish more professors did).
 
+While I already have some degree of skill when it comes to using the tools presented at class, a interesting detail I found of the class is the fact that we are not only given the tools to use them, we actually get to know what does it mean to either use that tool or the efforts behind running it. For example, most of the time, open source projects require some kind of income in order to continue working. Or the struggles that authors of some open source projects go through when they try to make an income from their project. In their words, the product might be free but their time is not. After all, not everything is free in this world (sadly).
+
 Digital humanities can be interesting. This particular field can connect fields that might seem very different to each other, for example: What does themes in literature have to do with War? but by using computational tools to study such subjects, we could find an bigger (possibly unaswered) answer. It makes me think about how I could approach questions that are normally explored through qualitative methods using data, visualization or even mapping. Although, it is important to remember that while numbers can show patterns, they do not necessarily explain the human experiences behind those patterns.
 
 I do not think computational thinking is limited to becoming a programmer. It can involve breaking a large problem into smaller parts and identifying patterns. Also, working with people from different disciplines can force me to explain my own way of thinking while also learning how other people approach the same problem. Someone else's method might reveal a solution that I would not have considered on my own.
 
-I also believe that artificial intelligence adds another layer to digital literacy. I already interact with AI tools, however I am still a bit hesitant to fully use it since I do not want my thinking to be gone. Nevertheless, this course has encouraged me to think more critically about what they produce and how I use them. I am starting to see it as another tool that can help me organize information or approach a problem from a different perspective. At the same time, I am aware of problems that come from using it, such as inaccurate information, bias, authorship, and overreliance on generated content.
+I believe that artificial intelligence adds another layer to digital literacy. I already interact with AI tools, however I am still a bit hesitant to fully use it since I do not want my thinking to be gone. Nevertheless, this course has encouraged me to think more critically about what they produce and how I use them. I am starting to see it as another tool that can help me organize information or approach a problem from a different perspective. At the same time, I am aware of problems that come from using it, such as inaccurate information, bias, authorship, and overreliance on generated content.
+
+Such problems that worry me of this usage of the tool is the fact that your voice can truly be lost when using it, especially in writing. I believe that the more you depend on it and use it without consideration, the more "soul" the writing loses. The reading I did for the class that focused on following standards for Excel files was very entertaining to read because the author put a lot of jokes and metaphors that only us, humans, we can understand and laught at. AI, or LLMs, sadly are not able to reproduce such things without sounding robotic and perfect.
+
+It is something I both understand and hate. In particular for the last assignment, there were parts that I did not want to make the calculations because it would have taken me a lot of time to do. And sadly as a senior I am getting bombarded with assignments (at least in the moment I did the last assignment). So, while I know that for writing it is not that good yet, there are some that it is able to save you time since, after all, it is a tool that you have to use responsibly.
 
 Overall, I think my digital literacy is strong in some areas but still developing in others. In particular, I want to become better at working with data and understanding computational approaches to research. I also want to explore how digital tools can change the way I understand subjects outside of Interactive Media. I think that is one of the most valuable parts of digital literacy: being able to look at the same problem through different digital and disciplinary perspectives.
+
+So maybe in the future I see myself using Orange Data Mining Tools to examine patterns across a dataset in Panama to present it at the government, but given my area of focus in Interactive Media, it is more likely than not that I will be doing something artistically with these clusters of data with the usage of Blender. Imagine, a 3D artistic representation of the incoherency of the data showcased in an image grid analyzed by Google Inception v3 that the user can interact with. That sounds interesting... At least for me.
