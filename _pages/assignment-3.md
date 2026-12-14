@@ -37,7 +37,7 @@ title: "Assignment 3"
 
 After seeing Orange Data Mining and Distant Viewing Explorer demonstrated in class, I became curious about how these tools can be used to analyze images and how their different models interpret them.
 
-For the assignment, I needed to select at least 150 images. I wanted to see how these tools would interpret a collection and what I could learn from the results.
+For the assignment, I needed to select at least 150 images. My main interest however is that I wanted to see how these tools would interpret a collection and what I could learn from the results.
 
 Of the tools available, I focused on Orange Data Mining and Distant Viewing Explorer. I also used large language models, including ChatGPT and Copilot, to help extract data during the assignment.
 
@@ -45,7 +45,7 @@ Of the tools available, I focused on Orange Data Mining and Distant Viewing Expl
 
 # Process
 
-The analysis is divided into several steps: selecting the images, exploring clusters in Orange, manually grouping and classifying the images, and examining them with Distant Viewing Explorer.
+The analysis is divided into several steps: selecting the images, exploring hierarchical clusters in Orange, manually grouping and classifying the images, and as an extra, examining them with Distant Viewing Explorer.
 
 ## 1. Selecting the data
 
@@ -120,19 +120,21 @@ The large cluster C4 contains a wider variety of images:
 
 I find it difficult to give this group one subject. Many images have a central object or person, and several use blue or pale backgrounds, but these are only possible similarities. I would divide the cluster into smaller groups to examine it further.
 
-I also compared the image plots made from the two sets of embeddings. Move the slider to reveal the two arrangements.
+I also compared the image plots made from the two sets of embeddings and labeled each quadrant with the patterns I noticed. Move the slider to reveal the two arrangements.
 
 <figure>
   <div style="position: relative; line-height: 0;">
-    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_SqueezeNet.png' | relative_url }}" alt="Image plot of the unclassified collection using SqueezeNet embeddings" style="width: 100%;">
-    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_GoogleInception.png' | relative_url }}" alt="Image plot of the unclassified collection using Inception V3 embeddings" style="position: absolute; top: 0; left: 0; width: 100%; clip-path: inset(0 50% 0 0);">
+    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_SqueezeNet_labelled.png' | relative_url }}" alt="SqueezeNet image plot labeled with indoor settings, computer equipment, people in different settings, and people and spheres" style="width: 100%;">
+    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_GoogleInception_labelled.png' | relative_url }}" alt="Inception V3 image plot labeled with symbology, people and symbology, geometric shapes, and indoor and outdoor settings" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(0 50% 0 0);">
   </div>
   <label for="unclassified-comparison">Inception V3 on the left; SqueezeNet on the right</label>
   <input id="unclassified-comparison" type="range" min="0" max="100" value="50" style="width: 100%;" oninput="this.previousElementSibling.previousElementSibling.lastElementChild.style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)'">
-  <figcaption>Figure 8. Comparison of Orange image plots using Inception V3 and SqueezeNet embeddings.</figcaption>
+  <figcaption>Figure 8. Comparison of Orange image plots using Inception V3 and SqueezeNet embeddings, with my labels for each quadrant.</figcaption>
 </figure>
 
-In the Inception V3 plot, people and handshakes appear more often near the top, computers toward the lower left, and buildings toward the lower right. In the SqueezeNet plot, buildings and interiors appear more often on the left, computers toward the upper right, and people and globes toward the lower right. These are broad patterns with plenty of overlap. The different arrangements show that the models represent the collection differently, although the plots do not reveal exactly which features determine each position.
+In the Inception V3 plot, I noticed more symbolic imagery near the top, geometric shapes and computer equipment toward the lower left, and indoor and outdoor settings toward the lower right. In the SqueezeNet plot, indoor settings appear more often toward the upper left, computers and equipment toward the upper right, and people and spheres toward the lower right. I also noticed people in different settings toward the lower left. These labels describe broad patterns, with plenty of overlap between the quadrants.
+
+To conclude this part, it is evident that given the different arrangements, the models indeed represent the collection differently. This might be likely due to the fact that they were train on different data as well as their algorithms focuses on different aspects, such as speed vs. quality.
 
 ## 3. Manually grouping the images
 
@@ -175,7 +177,7 @@ I then used the Test &amp; Score function to evaluate the classification. The co
 
 The classifier predicted the assigned category for most images, but the dataset is small and the categories contain different numbers of images. This imbalance makes the results harder to compare: a single incorrect prediction has a larger effect on the percentage for a small category, and the classifier has fewer examples from which to learn its features.
 
-The categories also overlap, since some images could plausibly belong to more than one. For example, the image below includes both a person and a sphere, but I could place it in only one category folder. This reminded me of Arnold and Tilton's point that annotations are a way of interpreting images (24). By choosing one category, I emphasized either the person or the sphere, even though both are present. The classifier also has to assign a single category, even when an image could fit more than one.
+The categories also overlap, since some images could plausibly belong to more than one. For example, the image below includes both a person and a sphere, but I could place it in only one category folder. This reminded me of Arnold and Tilton's point that annotations are a way of interpreting images (_Distant Viewing_ 24). By choosing one category, I emphasized either the person or the sphere, even though both are present. The classifier also has to assign a single category, even when an image could fit more than one.
 
 <figure>
   <img src="{{ '/assets/images/assignment3/ambiguous-person-and-sphere.jpg' | relative_url }}" alt="A person holding a globe, from image GD187.JPG">
@@ -298,25 +300,19 @@ The percentages of images can overlap because one image can have different label
 
 What I found interesting is that none of the labels in the saved results describe natural elements or identify a setting as indoors or outdoors. I had expected to see more of these elements because, as Yang explains in the interview, Frutiger Aero often combines nature and digital imagery to make technology feel more approachable (Yang and Xian). The detected labels alone do not tell me whether that combination is present, or what effect it has in an image. At a quick glance, the frequent person and tie labels suggest a corporate setting, but they do not describe the images in full.
 
-I think this makes sense because I used the Explorer's Object Detection feature, which looks for objects in predefined categories rather than describing the setting or the relationship between elements. Arnold and Tilton explain that distant viewing involves extracting features from images so that patterns can be studied across a collection ("Distant Viewing"). This helped me realize that I need to consider which features a tool is set up to detect before interpreting its results. In Orange, I could instead test categories I had chosen myself, including indoor and outdoor.
+I think this makes sense because I used the Explorer's Object Detection feature, which looks for objects in predefined categories rather than describing the setting or relationships between elements. Arnold and Tilton explain that distant viewing involves extracting features from images so that patterns can be studied across a collection ("Distant Viewing" i8). This helped me realize that I need to consider which features a tool is set up to detect before interpreting its results. In Orange, I could instead test categories I had chosen myself, including indoor and outdoor.
 
 ---
 
 # Analysis of results
 
-The clustering exercise showed that the models could group some images in ways that made sense to me, such as laptops and keyboards. Other groups were harder to interpret, which made me aware that visual similarities can depend on the model as well as on my own expectations.
+The classifier matched my original labels for 159 of the 200 images (79.5%). I changed the categories because some, especially hand, had few images and were difficult to evaluate. With the five revised categories, Inception V3 produced 81.5% and SqueezeNet produced 79.5%. The first two percentages use different categories, so I cannot directly conclude that the revised grouping was better. Even with the same categories, the models performed differently on individual groups.
 
-In the first Orange analysis, 159 out of 200 images were classified into the categories I had chosen. This gave an accuracy of 79.5%. Some categories had better results than others. The hand category had only eight images, so each incorrect prediction had a bigger effect on its percentage.
+I found the confusion between outdoor and symbology particularly interesting: nine outdoor images were predicted as symbology, and eight symbology images as outdoor. The categories may overlap, or the images may share visual features, but I would need to examine those specific misclassified images to understand why.
 
-After I changed the categories, the accuracy increased to 81.5%. I cannot say the second result was better because the categories were different. Some images could also fit into more than one category, which made them harder to sort.
+This, in theory, could connect to Arnold and Tilton's explanation that annotations are interpretations which cannot capture everything in an image (_Distant Viewing_ 23–24). My labels made the collection possible to classify, but choosing one meant emphasizing one feature over others. For example, Distant Viewing Explorer's person and tie labels suggest a business setting, but they do not describe how people, technology, and nature relate to each other.
 
-Using SqueezeNet with the revised categories produced an accuracy of 79.5%. Although the overall result was close to the earlier run with those categories, the category-level differences and the changed image grid suggest that the choice of image model also affected the results.
-
-In Distant Viewing Explorer, person was the most common label, appearing in 61 images. Tie appeared in 23 images. I think this fits the business theme of the collection, but these labels do not tell me whether an image belongs to the Frutiger Aero aesthetic. To study that question with a classifier, I would need a different approach, perhaps using images labelled by aesthetic.
-
-Still, I would need to check the images to see if the labels are correct. The saved results also showed no labels for 131 images.
-
-Arnold and Tilton explain that distant viewing can help reveal patterns across a collection of images ("Distant Viewing"), and I think that was true here. Both tools helped me notice patterns, but their results depended on the categories and labels they used. Changing my labels in Orange gave me different results, while Distant Viewing Explorer focused on individual objects. Looking at the results this way was quicker than examining every image, but I could also miss important details and context. Therefore, looking more closely at some images could help me understand what the tools missed.
+If I could train my own model, I would want it to recognize combinations of nature and technology as well as features associated with Frutiger Aero. Not necessarily something that is always going to describe something as belonging to that aesthethic, but at least able to recognize the aesthethic and suggest it. Nevertheless, I would need images labelled for those features, and I would still check the results against the images themselves.
 
 ---
 
@@ -333,3 +329,5 @@ Arnold, Taylor, and Lauren Tilton. _Distant Viewing: Computational Exploration o
 Arnold, Taylor, and Lauren Tilton. "Distant Viewing: Analyzing Large Visual Corpora." _Digital Scholarship in the Humanities_, vol. 34, suppl. 1, 2019, pp. i3–i16. [https://doi.org/10.1093/llc/fqz013](https://doi.org/10.1093/llc/fqz013).
 
 Yang, Yunseon, and Sofi Xian. “Frutiger Aero and the Story of Asadal.” _Sofi Xian_, 11 June 2026, [https://sofixian.substack.com/p/frutiger-aero-and-the-story-of-asadal](https://sofixian.substack.com/p/frutiger-aero-and-the-story-of-asadal).
+
+READY FOR GRADING
