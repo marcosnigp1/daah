@@ -123,12 +123,16 @@ I find it difficult to give this group one subject. Many images have a central o
 I also compared the image plots made from the two sets of embeddings and labeled each quadrant with the patterns I noticed. Move the slider to reveal the two arrangements.
 
 <figure>
+  <div style="display: flex; justify-content: space-between; gap: 1em; font-weight: bold;">
+    <span>← Inception V3</span>
+    <span>SqueezeNet →</span>
+  </div>
   <div style="position: relative; line-height: 0;">
     <img src="{{ '/assets/images/assignment3/imageGridUnclassified_SqueezeNet_labelled.png' | relative_url }}" alt="SqueezeNet image plot labeled with indoor settings, computer equipment, people in different settings, and people and spheres" style="width: 100%;">
-    <img src="{{ '/assets/images/assignment3/imageGridUnclassified_GoogleInception_labelled.png' | relative_url }}" alt="Inception V3 image plot labeled with symbology, people and symbology, geometric shapes, and indoor and outdoor settings" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(0 50% 0 0);">
+    <img id="inception-comparison-image" src="{{ '/assets/images/assignment3/imageGridUnclassified_GoogleInception_labelled.png' | relative_url }}" alt="Inception V3 image plot labeled with symbology, people and symbology, geometric shapes, and indoor and outdoor settings" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(0 50% 0 0);">
   </div>
-  <label for="unclassified-comparison">Inception V3 on the left; SqueezeNet on the right</label>
-  <input id="unclassified-comparison" type="range" min="0" max="100" value="50" style="width: 100%;" oninput="this.previousElementSibling.previousElementSibling.lastElementChild.style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)'">
+  <label for="unclassified-comparison">Drag to compare the models. <span id="comparison-status" aria-live="polite">Showing Inception V3 on the left and SqueezeNet on the right.</span></label>
+  <input id="unclassified-comparison" type="range" min="0" max="100" value="50" style="width: 100%;" oninput="document.getElementById('inception-comparison-image').style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)'; document.getElementById('comparison-status').textContent = this.value == 0 ? 'Showing SqueezeNet.' : this.value == 100 ? 'Showing Inception V3.' : 'Showing Inception V3 on the left and SqueezeNet on the right.'">
   <figcaption>Figure 8. Comparison of Orange image plots using Inception V3 and SqueezeNet embeddings, with my labels for each quadrant.</figcaption>
 </figure>
 
